@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MA NW SENYIUR</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+body{
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: white;
+}
+/* ================= ANIMASI SMOOTH ================= */
+.reveal{
+    opacity:0;
+    transform:translateY(80px);
+    transition:all 1s ease;
+}
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+/* ================= BACKGROUND SLIDER ================= */
+.bg-slider{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -1;
+}
+.slides{
+    display:flex;
+    height:100%;
+    transition:transform 2.5s ease-in-out;
+}
+.slides img{
+    min-width:100%;
+    height:100%;
+    object-fit:cover;
+    flex-shrink:0;
+    filter:brightness(55%);
+}
+/* ================= AREA ATAS ================= */
+.top-section{
+    position: relative;
+    min-height: 100vh;
+}
+/* ================= HEADER ================= */
+header{
+    width: 100%;
+    padding: 10px 5%;
+    background: rgba(2, 104, 43, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+/* ================= LOGO ================= */
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.logo img{
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.logo-text{
+    color: white;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.logo-text span{
+    color: rgb(255, 217, 0);
+    font-weight: bold;
+}
+/* ================= NAVBAR ================= */
+nav{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+nav a{
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+nav a:hover{
+    background: rgba(0,0,0,0.4);
+    color: rgb(255, 217, 0);
+    transform:translateY(-2px);
+}
+/* ================= DROPDOWN ================= */
+.dropdown{
+    position: relative;
+}
+.dropbtn{
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.dropdown-content{
+    position: absolute;
+    top: 120%;
+    left: 0;
+    min-width: 220px;
+    background: rgba(2,104,43,0.96);
+    border-radius: 10px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.3s;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+    z-index: 999;
+}
+.dropdown-content a{
+    display: block;
+    padding: 14px 18px;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+.dropdown-content a:hover{
+    background: rgba(255,255,255,0.12);
+    color: gold;
+    padding-left: 24px;
+}
+.dropdown:hover .dropdown-content{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+/* ================= MARQUEE ================= */
+
+.marquee-box{
+    background: rgba(255,255,255,0.92);
+    padding: 8px 0;
+    color: black;
+    font-size: 15px;
+}
+/* ================= HERO ================= */
+.hero{
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+}
+/* ================= WRAPPER ================= */
+.welcome-wrapper{
+    display: flex;
+    align-items: flex-end;
+    gap: 60px;
+}
+/* ================= KOTAK SAMBUTAN ================= */
+.welcome-box{
+    max-width: 550px;
+    background: rgba(2, 104, 43, 0.90);
+    padding: 40px;
+    border-radius: 0px 80px 0px 0px;
+    box-shadow: 5px 5px 12px rgba(0,0,0,0.18);
+    color: white;
+}
+.welcome-box h1{
+    margin-bottom: 20px;
+    font-size: 35px;
+}
+.welcome-box p{
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: justify;
+}
+.welcome-box span{
+    color: rgb(255, 225, 0);
+    font-weight: bold;
+}
+/* ================= TOMBOL SLIDER ================= */
+
+.arrow-box{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 15px;
+}
+.arrow-box:hover{
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.18);
+}
+
+/* ================= HIGHLIGHT ================= */
+
+.highlight-section{
+    width: 100%;
+    padding: 60px 8%;
+    background: rgb(245,245,245);
+}
+
+.highlight-title{
+    text-align: center;
+    font-size: 32px;
+    color: rgb(20,90,30);
+    margin-bottom: 45px;
+}
+
+.highlight-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 25px;
+}
+
+.highlight-item{
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    text-align: center;
+    transition: all .3s ease;
+}
+
+.highlight-item:hover{
+    transform: translateY(-5px);
+    background: rgb(17,90,26);
+}
+
+.highlight-icon{
+    width: 110px;
+    height: 110px;
+    margin: auto;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: rgb(17,90,26);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: white;
+    box-shadow: 0 6px 0 rgb(210,210,210);
+    transition: all .3s ease;
+}
+
+.highlight-item:hover .highlight-icon{
+    transform: translateY(-5px);
+    background: white;
+    color: rgb(17,90,26);
+}
+
+.highlight-item h3{
+    font-size: 20px;
+    color: rgb(20,90,30);
+    margin-bottom: 12px;
+    line-height: 1.4;
+    transition: .3s;
+}
+
+.highlight-item p{
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgb(70,70,70);
+    max-width: 250px;
+    margin: auto;
+    transition: .3s;
+}
+
+.highlight-item:hover h3{
+    color: white;
+}
+
+.highlight-item:hover p{
+    color: rgba(255,255,255,0.95);
+}
+/* ================= VISI MISI TUJUAN ================= */
+.vmt-section{
+    width: 100%;
+    padding: 20px 8% 80px;
+    background: white;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 30px;
+}
+.vmt-card{
+    position: relative;
+    overflow: hidden;
+    background: rgb(237, 248, 238);
+    padding: 40px 25px;
+    min-height: 300px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.vmt-card::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:80%;
+    height:80%;
+
+    background:url("GALERI/LOGO_MA.jpg");
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:contain;
+
+    opacity:0.10; /* tingkat transparansi */
+    z-index:0;
+}
+
+.vmt-card h3,
+.vmt-card p{
+    position:relative;
+    z-index:1;
+}
+.vmt-card:hover{
+    transform: translateY(-5px);
+}
+.vmt-card h3{
+    margin-bottom: 20px;
+    color: rgb(17, 90, 26);
+    font-size: 28px;
+}
+.vmt-card p{
+    color: rgb(37, 37, 37);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    width:100%;
+    background:rgb(17,90,26);
+    color:white;
+    padding:20px 8%;
+}
+.footer-content{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+.footer-logo img{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    object-fit:cover;
+}
+.footer-right h2{
+    font-size:20px;
+    margin-bottom:5px;
+}
+.footer-right p{
+    font-size:13px;
+    line-height:1.6;
+    margin-bottom:10px;
+    max-width:350px;
+}
+.sosmed-wrapper{
+    display:flex;
+    gap:8px;
+}
+.sosmed-btn{
+    width:32px;
+    height:32px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    transition:0.3s ease;
+}
+.sosmed-btn:hover{
+    transform:translateY(-3px);
+}
+.fb{
+    background:#1877f2;
+}
+.ig{
+    background:linear-gradient(
+    45deg,
+    #f09433,
+    #e6683c,
+    #dc2743,
+    #cc2366,
+    #bc1888);
+}
+.tt{
+    background:black;
+}
+.copy{
+    margin-top:18px;
+    text-align:center;
+    font-size:12px;
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:15px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 900px){
+    header{
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav{
+        width: 100%;
+    }
+    nav a{
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+    .hero{
+        justify-content: center;
+        padding: 25px;
+    }
+    .welcome-wrapper{
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+    .welcome-box{
+        width: 100%;
+        max-width: 100%;
+        padding: 30px;
+        border-radius: 0px 50px 0px 0px;
+    }
+    .welcome-box h1{
+        font-size: 28px;
+    }
+    .welcome-box p{
+        font-size: 15px;
+    }
+    .arrow-box{
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+    .highlight-title{
+        font-size: 30px;
+    }
+    .highlight-icon{
+        width: 140px;
+        height: 140px;
+        font-size: 50px;
+    }
+}
+@media(max-width:700px){
+    .footer-content{
+        flex-direction:column;
+        text-align:center;
+    }
+    .footer-right{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+    .sosmed-wrapper{
+        justify-content:center;
+    }
+}
+</style>
+</head>
+<body id="Beranda">
+
+<!-- ================= AREA ATAS ================= -->
+<div class="top-section">
+
+    <!-- ================= BACKGROUND SLIDER ================= -->
+
+    <div class="bg-slider">
+        <div class="slides" id="slide">
+            <img src="GALERI/jedi.jpg">
+            <img src="GALERI/siswa2.jpg">
+            <img src="GALERI/geser11.jpg">
+            <img src="GALERI/geser13.jpg">
+            <img src="GALERI/geser14.jpg">
+            <img src="GALERI/geser7.jpg">
+            <img src="GALERI/geser8.jpg">
+            <img src="GALERI/siswa.jpg">
+            <img src="GALERI/halalbihalal.jpg">
+            <img src="GALERI/sholat.jpg">
+        </div>
+    </div>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+
+            <img src="GALERI/LOGO_MA.jpg">
+
+            <div class="logo-text">
+                <span>YAYASAN PONDOK PESANTREN</span><br>
+                ARRAHMANIYAH NW SENYIUR
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i> Halaman Utama
+            </a>
+
+            <a href="Profil.html">
+                <i class="fa-solid fa-circle-user"></i> Profil
+            </a>
+
+            <div class="dropdown">
+
+                <a href="#Galeri" class="dropbtn">
+                    <i class="fa-solid fa-calendar-days"></i> Kegiatan
+                    <i class="fa-solid fa-chevron-down"></i>
+                </a>
+
+                <div class="dropdown-content">
+                    <a href="Galeri_ekskul.html">
+                        <i class="fa-solid fa-images"></i>Galeri
+                    </a>
+                    <a href="kalender.html">
+                        <i class="fa-solid fa-calendar"></i>Kalender
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- ================= DAFTAR ================= -->
+
+            <a href="daftar.html">
+                <i class="fa-solid fa-user-plus"></i> Daftar
+            </a>
+
+            <!-- ================= GURU ================= -->
+            <a href="Guru.html">
+                <i class="fa-solid fa-chalkboard-teacher"></i> Guru
+            </a>
+        </nav>
+    </header>
+
+    <!-- ================= MARQUEE ================= -->
+
+    <section class="marquee-box">
+
+    <marquee scrollamount="5">
+
+    🤝 SELAMAT DATANG DI WEBSITE RESMI MA NW SENYIUR —
+    Tempat Belajar dan Meraih Prestasi
+
+    <span style="color:red;">
+    📢 Informasi terbaru seputar kegiatan dan pengumuman sekolah dapat dilihat di website ini.
+    </span>
+
+    &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp;
+
+    🎓 SEKOLAH ISLAMI • BERPRESTASI • BERAKHLAK MULIA
+
+    </marquee>
+    
+    </section>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero reveal">
+
+    <div class="welcome-wrapper">
+
+        <div class="welcome-box">
+
+            <h1>Selamat Datang</h1>
+
+            <p>
+                Assalamu’alaikum warahmatullahi wabarakatuh.
+                Selamat datang di website resmi
+                <span>Yayasan Pondok Pesantren
+                Arrahmaniyah NW Senyiur.</span>
+
+                Website ini hadir untuk memberikan informasi
+                terkini seputar kegiatan pendidikan,
+                prestasi siswa, program PPDB,
+                serta berita penting lainnya.
+            </p>
+
+        </div>
+
+        <div class="arrow-box" onclick="manualNextSlide()">
+            <i class="fa-solid fa-chevron-right"></i>
+        </div>
+
+    </div>
+
+    </section>
+
+</div>
+
+<!-- ================= HIGHLIGHT ================= -->
+
+<section class="highlight-section reveal">
+
+    <h2 class="highlight-title">
+        Kenapa Harus MA NW SENYIUR?
+    </h2>
+
+    <div class="highlight-container">
+
+        <div class="highlight-item">
+
+            <div class="highlight-icon">
+                <i class="fa-solid fa-school-flag"></i>
+            </div>
+
+            <h3>Madrasah Berakhlakul Karimah</h3>
+
+            <p>
+                Menanamkan akhlakul karimah,
+                adab, kedisiplinan, serta kecintaan
+                terhadap ilmu agama dan Al-Qur’an
+                dalam kehidupan sehari-hari.
+            </p>
+
+        </div>
+
+        <div class="highlight-item">
+
+            <div class="highlight-icon">
+                <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+
+            <h3>Pembelajaran Islami</h3>
+
+            <p>
+                Menciptakan pembelajaran yang aktif,
+                disiplin, dan bernuansa Islami untuk
+                meningkatkan semangat belajar siswa.
+            </p>
+
+        </div>
+
+        <div class="highlight-item">
+
+            <div class="highlight-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <h3>Madrasah Qur’ani dan Berprestasi</h3>
+
+            <p>
+                Mengembangkan prestasi akademik
+                dan non akademik yang berlandaskan
+                nilai-nilai Al-Qur’an dan akhlakul karimah.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= VISI MISI TUJUAN ================= -->
+
+<section class="vmt-section reveal">
+
+    <div class="vmt-card">
+
+        <h3>Visi Madrasah</h3>
+
+        <p>
+            Sejalan dengan tujuan pendidikan jenjang menengah maka
+            Madrasah Aliyah NW Senyiur memiliki visi sebagai berikut:
+            <br>
+
+            <b>
+            "Mewujudkan Insan yang Cerdas, Kreatif dan Berbudaya
+            berdasarkan Iman dan Taqwa."
+            </b>
+
+            <br>
+
+            Berdasarkan visi di atas, dirumuskan beberapa indikator
+            capaian visi sebagai berikut:
+            <br>
+            1. Terwujudnya siswa yang berakhlak mulia dan menjalankan nilai-nilai agama dengan baik.<br>
+            2. Terwujudnya proses pembelajaran yang efektif dan efisien.<br>
+            3. Terwujudnya lulusan yang cerdas dan kompetitif berdasarkan imtaq.<br>
+            4. Terwujudnya SDM pendidikan yang memiliki kemampuan dan kesanggupan kerja yang tinggi.<br>
+            5. Terwujudnya prasarana dan sarana pendidikan yang relevan dan mutakhir.<br>
+            6. Terwujudnya manajemen sekolah yang tangguh.<br>
+            7. Terwujudnya penggalangan biaya pendidikan yang memadai.<br>
+            8. Terwujudnya standar penilaian prestasi akademik dan non akademik.
+        </p>
+
+    </div>
+
+    <div class="vmt-card">
+        <h3>Misi Madrasah</h3>
+        <p>
+
+            Misi Madrasah Aliyah NW Senyiur adalah:
+            <br>
+
+            "Meningkatkan kegiatan penghayatan dan pengamalan syariat Islam"<br>
+            Representasi dari:
+            <br>
+            • Visi : Berakhlak<br>
+
+            • Elemen Profil Pelajar Pancasila :
+            Beriman dan Bertakwa kepada Tuhan Yang Maha Esa
+            dan Berakhlak Mulia.<br>
+            • Nilai Profil Pelajar Rahmatan Lil 'Alamin :
+            Berkeadaban (Ta'addub),
+            Keteladanan (Qudwah).
+        </p>
+    </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="reveal">
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+
+            <img src="GALERI/LOGO_MA.jpg">
+
+        </div>
+
+        <div class="footer-right">
+
+            <h2>MA NW SENYIUR</h2>
+
+            <p>
+                Madrasah Islami yang berkomitmen mencetak
+                generasi berakhlakul karimah dan berprestasi.
+            </p>
+
+            <div class="sosmed-wrapper">
+
+                <a href="https://facebook.com/MANWSenyiur"
+                target="_blank"
+                class="sosmed-btn fb">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                </a>
+
+                <a href="https://instagram.com/manwsenyiur"
+                target="_blank"
+                class="sosmed-btn ig">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copy">
+
+        © 2026 MA NW Senyiur
+
+    </div>
+
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* ================= SLIDER ================= */
+
+let index = 0;
+
+const slide = document.getElementById("slide");
+
+const totalSlides =
+document.querySelectorAll(".slides img").length;
+
+function showSlide(){
+
+    slide.style.transform =
+    `translateX(-${index * 100}%)`;
+
+}
+
+function nextSlide(){
+
+    index++;
+
+    if(index >= totalSlides){
+
+        index = 0;
+    }
+
+    showSlide();
+}
+
+function manualNextSlide(){
+
+    nextSlide();
+
+    resetAutoSlide();
+}
+
+let autoSlide = setInterval(() => {
+
+    nextSlide();
+
+}, 6000);
+
+function resetAutoSlide(){
+
+    clearInterval(autoSlide);
+
+    autoSlide = setInterval(() => {
+
+        nextSlide();
+
+    }, 6000);
+}
+
+/* ================= REVEAL ANIMATION ================= */
+
+window.addEventListener('scroll', reveal);
+
+function reveal(){
+
+    let reveals =
+    document.querySelectorAll('.reveal');
+
+    for(let i = 0; i < reveals.length; i++){
+
+        let windowHeight =
+        window.innerHeight;
+
+        let revealTop =
+        reveals[i].getBoundingClientRect().top;
+
+        let revealPoint = 120;
+
+        if(revealTop < windowHeight - revealPoint){
+
+            reveals[i].classList.add('active');
+        }
+
+    }
+
+}
+
+reveal();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+.bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('GALERI/siswa2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(2px) brightness(50%);
+    z-index: -1;}
+
+nav a{
+    color: black;
+    background: whitesmoke;
+    padding: 10px 20px;
+    margin-left: 10px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 13px;
+    text-align: center;
+    font-family: cursive;
+    transition: transform 0.1s, background 0.5s, color 0.5s;
+    display: inline-block;}
+
+.navbar a:hover {
+    background: rgba(150, 154, 153, 0.815);
+    color: rgb(12, 12, 12);
+    transform: scale(1.06);}
+.navbar a:active {
+    transform: scale(1);
+    background: whitesmoke}
+
+@keyframes fadeUp {
+    from{
+         opacity: 0;
+         transform: translateY(30px);}
+    to{ 
+        opacity: 1;
+        transform: translateY(0);}}
+.content{animation: fadeUp 1s ease;}
+.bg {animation: zoomBg 10s infinite alternate;}
+@keyframes zoomBg {
+        from {transform: scale(1);}
+        to {transform: scale(1.05);}}
+
+.video-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.video-container video {
+  width: 90%;
+  max-width: 1000px;
+  height: auto;
+  border-radius: 10px;
+}

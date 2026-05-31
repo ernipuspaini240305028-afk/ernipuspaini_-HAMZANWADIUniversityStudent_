@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Formulir Pendaftaran MA NW Senyiur</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f3f5f7;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    width:100%;
+    padding:15px 8%;
+    background:rgb(17,90,26);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+}
+
+.logo-text{
+    color:white;
+    font-size:14px;
+}
+
+.logo-text span{
+    color:gold;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:8px;
+    transition:0.3s ease;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.12);
+    color:gold;
+    transform:translateY(-2px);
+}
+
+/* ================= LAYOUT ================= */
+
+.wrapper{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+    max-width:1100px;
+    margin:60px auto;
+    padding:0 20px;
+}
+
+/* ================= FORM ================= */
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.container h1{
+    text-align:center;
+    color:rgb(17,90,26);
+    margin-bottom:20px;
+}
+
+iframe{
+    width:100%;
+    border:none;
+    border-radius:10px;
+}
+
+/* ================= KONTAK ================= */
+
+.kontak{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    height:fit-content;
+}
+
+.kontak h2{
+    color:rgb(17,90,26);
+    margin-bottom:15px;
+}
+
+.kontak p{
+    margin-bottom:10px;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.kontak i{
+    color:rgb(17,90,26);
+    margin-right:8px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    header{
+        justify-content:center;
+        gap:15px;
+    }
+
+    .wrapper{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">
+        <img src="GALERI/LOGO_MA.jpg" alt="Logo MA NW Senyiur">
+
+        <div class="logo-text">
+            <span>MA NW SENYIUR</span><br>
+            Formulir Pendaftaran
+        </div>
+    </div>
+
+    <nav>
+        <a href="masuk.html">
+            <i class="fa fa-home"></i> Beranda
+        </a>
+    </nav>
+
+</header>
+
+<!-- WRAPPER -->
+<div class="wrapper">
+
+    <!-- FORM -->
+    <div class="container">
+
+        <h1>Formulir Pendaftaran</h1>
+
+        <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSexKnaB2vOE3FgqTfF9IJdjRQFFxVwRAEUp28shKbpcl-58tQ/viewform?embedded=true"
+        width="100%"
+        height="900"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0">
+        Memuat...
+        </iframe>
+
+    </div>
+
+    <!-- KONTAK -->
+    <div class="kontak">
+
+        <h2>Kontak</h2>
+
+        <p>
+            <i class="fa fa-envelope"></i>
+            ernipuspaini.240305028@student.hamzanwadi.ac.id
+        </p>
+
+        <p>
+            <i class="fa fa-phone"></i>
+            083137124655
+        </p>
+
+        <p>
+            <i class="fa fa-map"></i>
+            Jalan TGH. Moh. Qasim Hamdan, Desa Senyiur,
+            Kecamatan Keruak, Kabupaten Lombok Timur,
+            Nusa Tenggara Barat
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Data Guru MA NW Senyiur</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f3f5f7;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    width:100%;
+    padding:15px 8%;
+    background:rgb(17,90,26);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+}
+
+.logo-text{
+    color:white;
+    font-size:14px;
+}
+
+.logo-text span{
+    color:gold;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:8px;
+    transition:0.3s ease;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.12);
+    color:gold;
+    transform:translateY(-2px);
+}
+
+
+/* ================= TITLE ================= */
+
+.title{
+    text-align:center;
+    margin:40px 0 20px;
+}
+
+.title h1{
+    color:rgb(17,90,26);
+    font-size:30px;
+}
+
+/* ================= GRID GURU ================= */
+
+.guru-container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+
+.guru-card{
+    background:white;
+    border-radius:15px;
+    padding:25px 20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.guru-card:hover{
+    transform:translateY(-6px);
+}
+
+/* ICON */
+
+.guru-icon{
+    font-size:42px;
+    color:rgb(17,90,26);
+    margin-bottom:15px;
+}
+
+/* TEXT */
+
+.guru-card h3{
+    color:rgb(17,90,26);
+    margin-bottom:5px;
+    font-size:18px;
+}
+
+.guru-card p{
+    font-size:14px;
+    color:#555;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    width:100%;
+    background:rgb(17,90,26);
+    color:white;
+
+    padding:20px 8%;
+}
+
+.footer-content{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+}
+
+.footer-logo img{
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.footer-right h2{
+    font-size:20px;
+    margin-bottom:5px;
+}
+
+.footer-right p{
+    font-size:13px;
+    line-height:1.6;
+
+    margin-bottom:10px;
+
+    max-width:350px;
+}
+
+.sosmed-wrapper{
+    display:flex;
+    gap:8px;
+}
+
+.sosmed-btn{
+    width:32px;
+    height:32px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:8px;
+
+    color:white;
+    text-decoration:none;
+
+    font-size:13px;
+
+    transition:0.3s ease;
+}
+
+.sosmed-btn:hover{
+    transform:translateY(-3px);
+}
+
+.fb{
+    background:#1877f2;
+}
+
+.youtube{
+    background:linear-gradient(
+    45deg,
+    #f09433,
+    #e6683c,
+    #dc2743,
+    #cc2366,
+    #bc1888);
+}
+
+.copy{
+    margin-top:18px;
+    text-align:center;
+    font-size:12px;
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:15px;
+}
+</style>
+</head>
+
+<body>
+<!-- HEADER -->
+<header>
+
+    <div class="logo">
+        <img src="GALERI/LOGO_MA.jpg">
+        <div class="logo-text">
+            <span>MA NW SENYIUR</span><br>
+            Data Guru
+        </div>
+    </div>
+
+    <nav>
+        <a href="masuk.html"><i class="fa fa-home"></i> Beranda</a>
+    </nav>
+
+</header>
+
+<!-- TITLE -->
+<div class="title">
+    <h1><i class="fa fa-users"></i> Daftar Guru MA NW Senyiur</h1>
+</div>
+
+<!-- GURU -->
+<section class="guru-container">
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>EDI SUPIANTO S.Pd, </h3>
+         <p>Kepala Sekolah</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>NURUL HIDAYATUL ISNAINI S.Pd. </h3>
+        <p>Guru Aqidah Akhlak</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>FARIDATUL ISNAENI S.Pd</h3>
+        <p>Guru Matematika</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>NIA AZIZAH S. Pd. </h3>
+        <p>Guru Bahasa Indonesia</p>
+    </div>
+
+     <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>MURNIAH S.Pd</h3>
+        <p>Guru Bahasa Inggris</p>
+    
+    </div>
+
+     <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>ABDUL RAHMAN SP.</h3>
+        <p>Kimia</p>
+    </div>
+
+     <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>HAMZAN WADI S.Pd</h3>
+        <p> Fisika </p>
+    </div>
+    
+     <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>JAMALUDDIN S. Pd</h3>
+        <p>Guru pendidikan Jasmani</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>ABDUL GAPUR S.Pd, </h3>
+        <p>Guru Bahasa Inggris</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>NURHIDAYATI</h3>
+        <p>Guru Seni dan Budaya</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>SAMSUL RIZAL S. Pd.I. </h3>
+        <p>Guru Al Qur'an Hadist</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>NASRULLAH S. Pd. </h3>
+        <p>Guru BK</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>AYUNI AINIAH S. Pd. </h3>
+        <p>Guru Ekonomi</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>MUHAMMAD QASIM MUHYIDIN</h3>
+        <p>Guru Biologi</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>WAHYUNITA</h3>
+        <p>Guru Bahasa Arab Lanjut</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>YULIANA HADANAWATI S. Pd.</h3>
+        <p>Guru Sosiologi</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>RUSLAN SEI., M.Ap</h3>
+        <p>Guru Ekonomi Dasar</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>JUMAWAN S.Pd.I.</h3>
+        <p>Guru Aqidah Akhlak</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>MUH. RIJALUL MUTTAQIN</h3>
+        <p>Pendidikan Pancasila dan Kewarganegaraan</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>MUHAMMAD</h3>
+        <p>Guru Geografi</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>FAUZAN WADI S.Pd.</h3>
+        <p>Guru Antropologi</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>HUSNUL BUAIRI M.Pd.</h3>
+        <p>Guru Matematika</p>
+    </div>
+
+    <div class="guru-card">
+        <div class="guru-icon"><i class="fa fa-user"></i></div>
+        <h3>MUHAMMAD ALI NURDIN</h3>
+        <p>Guru Sosiologi</p>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="reveal">
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+
+            <img src="GALERI/LOGO_MA.jpg">
+
+        </div>
+
+        <div class="footer-right">
+
+            <h2>MA NW SENYIUR</h2>
+
+            <p>
+                Madrasah Islami yang berkomitmen mencetak
+                generasi berakhlakul karimah dan berprestasi.
+            </p>
+
+            <div class="sosmed-wrapper">
+
+                <a href="https://facebook.com/MANWSenyiur"
+                target="_blank"
+                class="sosmed-btn fb">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                </a>
+
+                <a href="https://www.youtube.com/@arrohmaniyyah4706"
+                target="_blank"
+                class="sosmed-btn youtube">
+
+                    <i class="fa-brands fa-youtube"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copy">
+
+        © 2026 MA NW Senyiur
+
+    </div>
+
+</footer>
+</body>
+</html>

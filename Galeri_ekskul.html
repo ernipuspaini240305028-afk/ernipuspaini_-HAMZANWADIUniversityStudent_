@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kegiatan MA NW SENYIUR</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f3f5f7;
+    overflow-x:hidden;
+}
+
+/* ================= HEADER (SUDAH DISESUAIKAN) ================= */
+
+header{
+    width:100%;
+    padding:15px 8%;
+    background:rgb(17,90,26);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.logo-text{
+    color:white;
+    line-height:1.4;
+    font-size:14px;
+}
+
+.logo-text span{
+    color:gold;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:8px;
+    transition:0.3s ease;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.12);
+    color:gold;
+    transform:translateY(-2px);
+}
+
+/* ================= WRAPPER ================= */
+
+.kegiatan-wrapper{
+    width:100%;
+    padding:20px 4% 70px;
+
+    display:grid;
+    grid-template-columns:430px 1fr;
+    gap:22px;
+    align-items:start;
+}
+
+/* ================= FEATURED ================= */
+
+.featured-post{
+    width:100%;
+    height:930px;
+
+    border-radius:28px;
+    overflow:hidden;
+
+    position:sticky;
+    top:110px;
+
+    background:white;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+
+.featured-post iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+/* ================= POST SECTION ================= */
+
+.post-section{
+    column-count:3;
+    column-gap:10px;
+}
+
+.post-section iframe{
+    width:100%;
+    border:none;
+    overflow:hidden;
+    background:white;
+    display:block;
+    break-inside:avoid;
+    margin-bottom:10px;
+    border-radius:14px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.post-section iframe:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= UKURAN POST ================= */
+
+.fb1{height:430px;}
+.fb2{height:520px;}
+.fb3{height:460px;}
+.fb4{height:390px;}
+.fb5{height:540px;}
+.fb6{height:430px;}
+.fb7{height:360px;}
+.fb8{height:450px;}
+.fb9{height:540px;}
+.fb10{height:430px;}
+.fb11{height:360px;}
+.fb12{height:620px;}
+.fb13{height:520px;}
+
+/* ================= VIDEO ================= */
+
+.video-section{
+    column-count:2;
+    column-gap:10px;
+    margin-top:10px;
+}
+
+.video-section iframe{
+    width:100%;
+    height:260px;
+    border:none;
+    overflow:hidden;
+    display:block;
+    background:white;
+    margin-bottom:10px;
+    border-radius:14px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.video-section iframe:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= FOOTER (DISESUAIKAN) ================= */
+
+footer{
+    width:100%;
+    background:rgb(17,90,26);
+    color:white;
+    padding:20px 8%;
+}
+
+.footer-content{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.footer-logo img{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.footer-right h2{
+    font-size:20px;
+    margin-bottom:5px;
+}
+
+.footer-right p{
+    font-size:13px;
+    line-height:1.6;
+    margin-bottom:10px;
+    max-width:350px;
+}
+
+.sosmed-wrapper{
+    display:flex;
+    gap:8px;
+}
+
+.sosmed-btn{
+    width:32px;
+    height:32px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    transition:0.3s ease;
+}
+
+.sosmed-btn:hover{
+    transform:translateY(-3px);
+}
+
+.fb{background:#1877f2;}
+
+.youtube{
+    background:linear-gradient(
+    45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+}
+
+.copy{
+    margin-top:18px;
+    text-align:center;
+    font-size:12px;
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:15px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1400px){
+    .post-section{column-count:2;}
+}
+
+@media(max-width:1100px){
+    .kegiatan-wrapper{grid-template-columns:1fr;}
+    .featured-post{position:relative;height:720px;top:0;}
+}
+
+@media(max-width:700px){
+    header{flex-direction:column;gap:15px;}
+    .logo{flex-direction:column;text-align:center;}
+    .kegiatan-wrapper{padding:20px;}
+    .post-section{column-count:1;}
+    .video-section{column-count:1;}
+    .post-section iframe{height:430px !important;}
+    .video-section iframe{height:240px !important;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        <img src="GALERI/LOGO_MA.jpg">
+        <div class="logo-text">
+            <span>YAYASAN PONDOK PESANTREN</span><br>
+            ARRAHMANIYAH NW SENYIUR
+        </div>
+    </div>
+
+    <nav>
+        <a href="masuk.html">
+            <i class="fa-solid fa-house"></i> Beranda
+        </a>
+    </nav>
+
+</header>
+
+<!-- ================= CONTENT ================= -->
+
+<section class="kegiatan-wrapper">
+
+    <!-- ================= LEFT ================= -->
+
+    <section class="featured-post">
+
+        <iframe
+        src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2F4371400223137072%3A791043647344645&show_text=true&width=500"
+        scrolling="no"
+        allowfullscreen="true"
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+        </iframe>
+
+    </section>
+
+    <!-- ================= RIGHT ================= -->
+
+    <section class="right-content">
+
+        <!-- ================= POST ================= -->
+
+        <section class="post-section">
+
+            <iframe class="fb1"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid0sV9oo3Ko27915Mg8uBJMNrWsPuurrY1yfbpRWsDi6kLHhYquWkrgA2NKMa9vshajl&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid031bxRbX63npsskMcZm4YApRr6o1Z9vWAnMGfYYFKxhCvM5mqo6yDoqK3pPB6SPqJrl&show_text=true&width=500" width="500" height="653" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+
+            <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid0SmzJgfaTsCvfAtnqhnyVsWUmSQUeHsMbYcdAKgzqf548eiZSmPEFLxmBatCkpVpUl&show_text=true&width=500" width="500" height="581" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+
+            <iframe class="fb11"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid0217PgvtbU8noUZeMPbiA2gBmViHeqt6BA2yh83VvGBqoWKvaG5PiDNFVNmmLadeTl&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe class="fb2"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid0FgQvP7HV9G8uBgXyiaqH2hSgdQP8YBpiEKv7VbWq5QnrDWPpgMtikFdbKJzeANt3l&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe class="fb3"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid02gJLKeXuUJnhNfxoSTbD1t5WkWg6vyGHKbz9NqXfoUCSpHmhLm8GYvzM7uTNTgbGDl&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid0w1vRzH6KYynu38Hx2ZWQHZmTDLjx2h8avwzQSNEWo2ToCnhneXXz3peywXwfjDn6l&show_text=true&width=500" width="500" height="658" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+
+            <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid025rZ6sbpRKd2PRDf2MnM7A33KENMDNSYdUEJA7vUn1pi51AFbWzqC6FMw8jZKCuL4l&show_text=true&width=500" width="500" height="683" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+
+            <iframe class="fb4"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid0wRBZeya7ce5RCX3iSpTP2uYwKotTmMSXGnwutbJuDSYJxsxP1qoUgxVzC5zddA4Jl&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe class="fb5"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid0t7QktKtyEw3EZqmfn8mckjtqszgyWQ4GYq85XcMuKjPuFN9eBavDhsRsf5sARaFzl&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe class="fb6"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid022GBT3g9L9fLfFjk1tUYXYbZo2Pc3sJ6uwvoYtSKQyqVQqu88uaXrfmVB2WQR5v5nl&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe class="fb7"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid02Nm3QFvBvP4CbQ2BY5qXSDyauoW7R5mcDSMHb5kiNnq4dTwqdynGieY2SPWWHhas2l&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid04c9a7DguQHeXTv6y1pUxP9pWKFXPjV6bp8VbREsyiGZzzdbFRrGCZkJhNqPijNEcl&show_text=true&width=500" width="500" height="353" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+            
+            <iframe class="fb9"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid02aHjdArRxnfgJKpSQjcdMybEt6ii1V1yxn2VwFSi8FtF4rq9P4vBavHwXAMw8Rdz1l&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe class="fb10"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid0313X9U6HtDyYmvYVVYP27RN68KYDfY26eNy8Gj7SgFbDPA4E1hN5sv1EV1zXYXAt4l&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe class="fb12"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid02mPCeeyL4k7zpgJekkYDwJmeHsqBj3YxdaqVa6mLroTSdaKrTmCmjVrRjLuUQ7bR6l&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe class="fb13"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid029EFwRYfT7vYoTErBXN5PL7nUVbTKJT3cnSSiuNBWkb5FzTwjaRi3WofAvovZkSWil&show_text=true&width=500"
+            scrolling="no"
+            allowfullscreen="true">
+            </iframe>
+
+            <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fma.nwsenyiur%2Fposts%2Fpfbid02kLvCnLMa89KBZq9nfjRjjv13phnkKy6etjuAXYYVnNMdMtHguRvbLBksWycATYSXl&show_text=true&width=500" width="500" height="722" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+
+        </section>
+
+        <!-- ================= VIDEO ================= -->
+
+        <section class="video-section">
+
+            <iframe
+            src="https://www.youtube.com/embed/9zujGctJprc?si=6eIDz9ZaG0I0L2Bh"
+            title="YouTube video player"
+            allowfullscreen>
+            </iframe>
+
+            <iframe
+            src="https://www.youtube.com/embed/JC2W-YJa-hg?si=VhdH_2kGpuajhTI4"
+            title="YouTube video player"
+            allowfullscreen>
+            </iframe>
+
+            <iframe
+            src="https://www.youtube.com/embed/U1vOdB0LysE?si=d56FuoMCTqjpVDnv"
+            title="YouTube video player"
+            allowfullscreen>
+            </iframe>
+
+            <iframe
+            src="https://www.youtube.com/embed/fvFQQ5maB5k?si=UWhXBkluYXkiLFdi"
+            title="YouTube video player"
+            allowfullscreen>
+            </iframe>
+
+            <iframe
+            src="https://www.youtube.com/embed/7YyUIKoX8aM?si=u3SE6YkEseCF5jhA"
+            title="YouTube video player"
+            allowfullscreen>
+            </iframe>
+
+            <iframe
+            src="https://www.youtube.com/embed/81UtHsAA8mQ?si=HxF0Ygp8js0noaiG"
+            title="YouTube video player"
+            allowfullscreen>
+            </iframe>
+
+            <iframe
+            src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1883627253036686%2F&show_text=false&width=560&t=0"
+            scrolling="no"
+            allowfullscreen="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+            </iframe>
+
+        </section>
+
+    </section>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+            <img src="GALERI/LOGO_MA.jpg">
+        </div>
+
+        <div class="footer-right">
+
+            <h2>MA NW SENYIUR</h2>
+
+            <p>
+                Madrasah Islami yang berkomitmen mencetak generasi berakhlakul karimah dan berprestasi.
+            </p>
+
+            <div class="sosmed-wrapper">
+
+                <a href="#" class="sosmed-btn fb">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" class="sosmed-btn youtube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copy">
+        © 2026 MA NW SENYIUR
+    </div>
+
+</footer>
+
+</body>
+</html>
